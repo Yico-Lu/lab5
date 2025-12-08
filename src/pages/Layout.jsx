@@ -64,26 +64,6 @@ function Layout() {
             </div>
           </div>
         </div>
-
-        {/* MOBILE MENU */}
-        {open && (
-          <div className="md:hidden bg-gray-800 border-t border-gray-700">
-            <div className="px-4 py-3 space-y-2">
-              <Link className="block hover:text-gray-300" to="/">
-                Danh sách
-              </Link>
-              <Link className="block hover:text-gray-300" to="/add">
-                Thêm mới
-              </Link>
-              <Link className="block hover:text-gray-300" to="/register">
-                Đăng ký
-              </Link>
-              <Link className="block hover:text-gray-300" to="/login">
-                Đăng nhập
-              </Link>
-            </div>
-          </div>
-        )}
       </nav>
 
       {/* CONTENT */}
