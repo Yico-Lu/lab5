@@ -37,8 +37,44 @@ function Edit() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    if (!name || !destination || !duration || !price || !image || !description || !available) {
-      toast.error('Vui lòng điền đầy đủ thông tin');
+    if (!name || name.length < 5 || name.length > 100) {
+      toast.error('Tên tour phải có từ 5 đến 100 ký tự');
+      return;
+    }
+
+    if (!destination || destination.length < 2 || destination.length > 50) {
+      toast.error('Điểm đến phải có từ 2 đến 50 ký tự');
+      return;
+    }
+
+    if (!duration) {
+      toast.error('Vui lòng nhập thời gian tour');
+      return;
+    }
+
+    if (!price || isNaN(price) || Number(price) <= 0) {
+      toast.error('Giá tour phải là số lớn hơn 0');
+      return;
+    }
+
+    if (!image) {
+      toast.error('Vui lòng nhập link hình ảnh');
+      return;
+    }
+    try {
+      new URL(image);
+    } catch {
+      toast.error('Link hình ảnh không hợp lệ');
+      return;
+    }
+
+    if (!description || description.length < 10 || description.length > 1000) {
+      toast.error('Mô tả phải có từ 10 đến 1000 ký tự');
+      return;
+    }
+
+    if (available === '' || isNaN(available) || Number(available) < 0) {
+      toast.error('Số lượng chỗ trống phải là số lớn hơn hoặc bằng 0');
       return;
     }
 
@@ -66,7 +102,7 @@ function Edit() {
 
       <form className="space-y-4" onSubmit={handleSubmit}>
         <div>
-          <label className="block font-medium mb-1">Tên tour</label>
+          <label className="block font-medium mb-1">Tên tour (5-100 ký tự)</label>
           <input
             type="text"
             value={name}
@@ -77,7 +113,7 @@ function Edit() {
         </div>
 
         <div>
-          <label className="block font-medium mb-1">Điểm đến</label>
+          <label className="block font-medium mb-1">Điểm đến (2-50 ký tự)</label>
           <input
             type="text"
             value={destination}
@@ -99,7 +135,7 @@ function Edit() {
         </div>
 
         <div>
-          <label className="block font-medium mb-1">Giá tour (VNĐ)</label>
+          <label className="block font-medium mb-1">Giá tour (VNĐ) - Phải lớn hơn 0</label>
           <input
             type="number"
             value={price}
@@ -110,7 +146,7 @@ function Edit() {
         </div>
 
         <div>
-          <label className="block font-medium mb-1">Link hình ảnh</label>
+          <label className="block font-medium mb-1">Link hình ảnh (URL hợp lệ)</label>
           <input
             type="url"
             value={image}
@@ -121,7 +157,7 @@ function Edit() {
         </div>
 
         <div>
-          <label className="block font-medium mb-1">Mô tả tour</label>
+          <label className="block font-medium mb-1">Mô tả tour (10-1000 ký tự)</label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
@@ -132,7 +168,7 @@ function Edit() {
         </div>
 
         <div>
-          <label className="block font-medium mb-1">Số lượng chỗ trống</label>
+          <label className="block font-medium mb-1">Số lượng chỗ trống (≥ 0)</label>
           <input
             type="number"
             value={available}

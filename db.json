@@ -4,10 +4,10 @@
       "name": "Hạ Long - Cát Bà 2N1D",
       "destination": "Hạ Long",
       "duration": "2 ngày 1 đêm",
-      "price": 1800000,
+      "price": 1800,
       "image": "https://picsum.photos/400/300?random=2",
       "description": "Du thuyền vịnh Hạ Long - Kỳ quan thiên nhiên thế giới",
-      "available": 20,
+      "available": 200,
       "active": true,
       "id": 2
     },
