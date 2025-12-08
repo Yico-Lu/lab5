@@ -61,12 +61,6 @@ function Edit() {
       toast.error('Vui lòng nhập link hình ảnh');
       return;
     }
-    try {
-      new URL(image);
-    } catch {
-      toast.error('Link hình ảnh không hợp lệ');
-      return;
-    }
 
     if (!description || description.length < 10 || description.length > 1000) {
       toast.error('Mô tả phải có từ 10 đến 1000 ký tự');
@@ -102,7 +96,7 @@ function Edit() {
 
       <form className="space-y-4" onSubmit={handleSubmit}>
         <div>
-          <label className="block font-medium mb-1">Tên tour (5-100 ký tự)</label>
+          <label className="block font-medium mb-1">Tên tour</label>
           <input
             type="text"
             value={name}
@@ -113,7 +107,7 @@ function Edit() {
         </div>
 
         <div>
-          <label className="block font-medium mb-1">Điểm đến (2-50 ký tự)</label>
+          <label className="block font-medium mb-1">Điểm đến</label>
           <input
             type="text"
             value={destination}
@@ -135,7 +129,7 @@ function Edit() {
         </div>
 
         <div>
-          <label className="block font-medium mb-1">Giá tour (VNĐ) - Phải lớn hơn 0</label>
+          <label className="block font-medium mb-1">Giá tour</label>
           <input
             type="number"
             value={price}
@@ -146,7 +140,7 @@ function Edit() {
         </div>
 
         <div>
-          <label className="block font-medium mb-1">Link hình ảnh (URL hợp lệ)</label>
+          <label className="block font-medium mb-1">Link hình ảnh</label>
           <input
             type="url"
             value={image}
@@ -157,7 +151,7 @@ function Edit() {
         </div>
 
         <div>
-          <label className="block font-medium mb-1">Mô tả tour (10-1000 ký tự)</label>
+          <label className="block font-medium mb-1">Mô tả tour</label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
@@ -168,7 +162,7 @@ function Edit() {
         </div>
 
         <div>
-          <label className="block font-medium mb-1">Số lượng chỗ trống (≥ 0)</label>
+          <label className="block font-medium mb-1">Số lượng chỗ trống</label>
           <input
             type="number"
             value={available}
